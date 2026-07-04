@@ -8,76 +8,53 @@ import detailFinishImage from './assets/handyman-site-images/detail-finish.png'
 import repairWorkImage from './assets/handyman-site-images/repair-work.png'
 import wallRepairImage from './assets/handyman-site-images/wall-repair.png'
 import kitchenRemodelingImage from './assets/handyman-site-images/kitchen-remodeling.png'
-import renovationImage from './assets/handyman-site-images/renovation.png'
-import wallInstallationImage from './assets/handyman-site-images/wall-installation.png'
 import drywallImage from './assets/handyman-site-images/drywall.png'
 import plumbingImage from './assets/handyman-site-images/plumbing.png'
 import finishedKitchenImage from './assets/handyman-site-images/finished-kitchen.png'
+import renovationImage from './assets/handyman-site-images/renovation.png'
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const SITE_ACCESS_CODE = import.meta.env.VITE_SITE_ACCESS_CODE || 'HANDYMAN2026'
 
-const services = [
+const serviceCards = [
   {
-    title: 'Drywall repair',
-    image: drywallImage,
-  },
-  {
-    title: 'Wall repair',
-    image: wallRepairImage,
-  },
-  {
-    title: 'Plumbing help',
-    image: plumbingImage,
-  },
-  {
-    title: 'Kitchen updates',
-    image: kitchenRemodelingImage,
-  },
-  {
-    title: 'Fixture installation',
-    image: finishedKitchenImage,
-  },
-  {
-    title: 'Home repairs',
+    title: 'Home Repairs',
+    text: 'Fixes, adjustments, replacements, and small projects handled with care.',
     image: repairWorkImage,
   },
   {
-    title: 'Wall installation',
-    image: wallInstallationImage,
-  },
-  {
-    title: 'Electrical Work',
-    image: electricalImage,
-  },
-]
-
-const trustPoints = [
-  'Reliable scheduling',
-  'Clean work areas',
-  'Clear communication',
-  'Quality-focused repairs',
-]
-
-const galleryItems = [
-  {
-    title: 'Electrical Work',
-    image: electricalImage,
-  },
-  {
-    title: 'Drywall finishing',
+    title: 'Drywall & Walls',
+    text: 'Patch work, wall repair, finishing, and clean surface prep.',
     image: drywallImage,
   },
   {
-    title: 'Plumbing repairs',
+    title: 'Plumbing Help',
+    text: 'Small plumbing repairs, fixture support, and common home issues.',
     image: plumbingImage,
   },
   {
-    title: 'Kitchen results',
+    title: 'Electrical Work',
+    text: 'Fixture support, outlets, lighting help, and simple install needs.',
+    image: electricalImage,
+  },
+  {
+    title: 'Kitchen Updates',
+    text: 'Small upgrades, finishing details, and improvement projects.',
+    image: kitchenRemodelingImage,
+  },
+  {
+    title: 'Punch Lists',
+    text: 'The final details that make a home, rental, or property feel finished.',
     image: finishedKitchenImage,
   },
+]
+
+const proofItems = [
+  'Licensed-style presentation',
+  'Fast project review',
+  'Clean work standards',
 ]
 
 function App() {
@@ -100,44 +77,6 @@ function App() {
     }
 
     setAccessError('That access code did not work. Please check your invite and try again.')
-  }
-
-  if (!isUnlocked) {
-    return (
-      <main className="access-gate">
-        <section className="access-card">
-          <span className="brand-mark">H</span>
-          <p className="eyebrow">Invite-only preview</p>
-          <h1>Handyman Services Preview</h1>
-          <p>
-            This website is currently private. Enter the access code from your invite
-            to view the booking site.
-          </p>
-
-          <form className="access-form" onSubmit={handleAccessSubmit}>
-            <label>
-              Access code
-              <input
-                type="password"
-                value={accessCode}
-                onChange={(event) => setAccessCode(event.target.value)}
-                placeholder="Enter access code"
-                autoComplete="off"
-                required
-              />
-            </label>
-
-            <button type="submit">View Website</button>
-
-            {accessError && (
-              <p className="access-error" role="alert">
-                {accessError}
-              </p>
-            )}
-          </form>
-        </section>
-      </main>
-    )
   }
 
   const handleBookingSubmit = async (event) => {
@@ -169,291 +108,338 @@ function App() {
     }
   }
 
-  return (
-    <main className="site-shell">
-      <header
-        className="hero hero-image-ready"
-        id="home"
-        style={{ '--hero-image': `url(${heroImage})` }}
-      >
-        <nav className="nav">
-          <a className="brand" href="#home" aria-label="Handyman home">
-            <span className="brand-mark">H</span>
-            <span>Handyman Services</span>
-          </a>
-
-          <div className="nav-links" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#work">Work</a>
-            <a href="#booking">Book</a>
-            <a href="#contact">Contact</a>
+  if (!isUnlocked) {
+    return (
+      <main className="access-screen">
+        <section className="access-panel">
+          <div className="mini-logo">
+            <span>R</span>
+            <strong>REDLINE</strong>
           </div>
 
-          <a className="nav-call" href="tel:+14040000000">
-            Call Now
+          <p className="kicker">Private website preview</p>
+          <h1>Enter your access code.</h1>
+          <p>
+            This design preview is locked for private viewing. Use the code from your invite
+            to open the site.
+          </p>
+
+          <form className="access-form" onSubmit={handleAccessSubmit}>
+            <label>
+              Access code
+              <input
+                type="password"
+                value={accessCode}
+                onChange={(event) => setAccessCode(event.target.value)}
+                placeholder="Enter code"
+                autoComplete="off"
+                required
+              />
+            </label>
+
+            <button type="submit">Unlock Preview</button>
+
+            {accessError && (
+              <p className="access-error" role="alert">
+                {accessError}
+              </p>
+            )}
+          </form>
+        </section>
+      </main>
+    )
+  }
+
+  return (
+    <main className="page-shell">
+      <header className="site-hero" id="home">
+        <nav className="top-nav">
+          <a className="logo-lockup" href="#home" aria-label="Redline Home Services home">
+            <span className="logo-icon">R</span>
+            <span>
+              <strong>Redline</strong>
+              <small>Home Services</small>
+            </span>
+          </a>
+
+          <div className="nav-menu" aria-label="Main navigation">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#work">Work</a>
+            <a href="#booking">Book</a>
+          </div>
+
+          <a className="quote-nav" href="#booking">
+            Get a Quote
           </a>
         </nav>
 
-        <section className="hero-content">
-          <div className="hero-copy">
-            <p className="eyebrow">Trusted local handyman help</p>
-            <h1>Reliable repairs, installs, and home projects done with care.</h1>
-            <p className="hero-text">
-              Professional handyman service for homeowners who want clear communication,
-              clean work, and dependable results without the confusion.
+        <section className="hero-grid">
+          <div className="hero-copy-block">
+            <p className="kicker">Home repair with edge</p>
+            <h1>
+              Fixed right.
+              <span>Finished clean.</span>
+            </h1>
+            <p className="hero-lead">
+              Repairs, installs, punch lists, and property maintenance with bold communication,
+              sharp details, and a clean professional finish.
             </p>
 
             <div className="hero-actions">
-              <a className="button primary" href="#booking">
-                Request a Booking
+              <a className="btn btn-red" href="#booking">
+                Book a Service
               </a>
-              <a className="button secondary" href="#services">
-                View Services
+              <a className="btn btn-dark" href="tel:+14040000000">
+                Call Today
               </a>
+            </div>
+
+            <div className="proof-strip" aria-label="Service highlights">
+              {proofItems.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
           </div>
 
-          <aside className="hero-card" aria-label="Service highlights">
-            <p className="card-label">Available for</p>
-            <h2>Small repairs, punch lists, installs, and maintenance.</h2>
-            <p>
-              Tell us what needs to be fixed, installed, assembled, or improved.
-              We will follow up to confirm the details.
-            </p>
-          </aside>
-        </section>
-
-        <section className="trust-strip" aria-label="Why customers trust us">
-          {trustPoints.map((point) => (
-            <div className="trust-item" key={point}>
-              <span aria-hidden="true">●</span>
-              <p>{point}</p>
+          <div className="hero-visual" aria-label="Home service project image">
+            <img src={heroImage} alt="Handyman working on a home repair project" />
+            <div className="hero-red-blade" aria-hidden="true"></div>
+            <div className="hero-badge">
+              <strong>24hr</strong>
+              <span>request review</span>
             </div>
-          ))}
+          </div>
         </section>
       </header>
 
-      <section className="section about-section">
-        <div className="image-stack" aria-label="Handyman project photos">
-          <div
-            className="photo-card photo-card-large has-image"
-            style={{ '--card-image': `url(${repairWorkImage})` }}
-          >
-            <span>Roofing Work</span>
-          </div>
-          <div
-            className="photo-card photo-card-small has-image"
-            style={{ '--card-image': `url(${detailFinishImage})` }}
-          >
-            <span>Leak Repair</span>
-          </div>
-          <div className="experience-badge">
-            <strong>Quality</strong>
-            <span>first service</span>
-          </div>
-        </div>
-
-        <div className="section-copy">
-          <p className="eyebrow">About the service</p>
-          <h2>Professional help for the home projects you need handled.</h2>
+      <section className="services-zone" id="services">
+        <div className="section-heading slim-heading">
+          <p className="kicker">What we handle</p>
+          <h2>Services built around real home problems.</h2>
           <p>
-            From quick fixes to detailed punch-list work, this service is built around
-            making the process simple. You explain the issue, we confirm the scope,
-            and your appointment is handled with respect for your home and time.
-          </p>
-
-          <ul className="check-list">
-            <li>Simple booking request with no online payment required</li>
-            <li>Clear service categories so customers know what to ask for</li>
-            <li>Trust-focused copy that feels professional, not pushy</li>
-            <li>Mobile-friendly design for fast contact and booking</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="services-banner" id="services">
-        <div className="services-banner-copy">
-          <p className="eyebrow">Services</p>
-          <h2>Clear handyman solutions for everyday home needs.</h2>
-          <p>
-            Choose the service area that fits your request. For anything not listed,
-            use the booking form and describe the project.
-          </p>
-        </div>
-      </section>
-
-      <section className="service-panel" aria-label="Service list">
-        {services.map((service) => (
-          <article
-            className="service-card has-service-image"
-            key={service.title}
-            style={{ '--service-image': `url(${service.image})` }}
-          >
-            <div className="service-icon" aria-hidden="true">✦</div>
-            <h3>{service.title}</h3>
-            <a href="#booking" aria-label={`Book ${service.title}`}>
-              Book this service
-            </a>
-          </article>
-        ))}
-      </section>
-
-      <section className="section work-section" id="work">
-        <div className="section-copy">
-          <p className="eyebrow">Work quality</p>
-          <h2>Built to feel dependable before the first call.</h2>
-          <p>
-            The site should make visitors feel like they are dealing with someone
-            organized, respectful, and serious about doing the job correctly.
+            Smaller headers. Tighter cards. More direct information. The layout moves like a
+            custom contractor brand instead of a basic template.
           </p>
         </div>
 
-        <div className="gallery-grid" aria-label="Project gallery">
-          {galleryItems.map((item) => (
-            <div
-              className="gallery-card has-image"
-              key={item.title}
-              style={{ '--card-image': `url(${item.image})` }}
-            >
-              <span>{item.title}</span>
-            </div>
+        <div className="service-board">
+          {serviceCards.map((service, index) => (
+            <article className="service-tile" key={service.title}>
+              <div className="tile-image">
+                <img src={service.image} alt={service.title} />
+              </div>
+              <span className="tile-number">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+              <a href="#booking">Request this</a>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="booking-section" id="booking">
-        <div className="booking-copy">
-          <p className="eyebrow">Request service</p>
-          <h2>Book a handyman visit without pricing or payment online.</h2>
-          <p>
-            Send the project details and contact information. The next step is a
-            direct follow-up to confirm availability, scope, and timing.
-          </p>
+      <section className="angle-story" id="process">
+        <div className="angle-cut top" aria-hidden="true"></div>
 
-          <div className="contact-card" id="contact">
-            <p>Prefer direct contact?</p>
-            <a href="tel:+14040000000">(404) 000-0000</a>
-            <a href="mailto:johnwolf.connect@gmail.com">johnwolf.connect@gmail.com</a>
+        <div className="story-grid">
+          <div className="story-image-card">
+            <img src={detailFinishImage} alt="Detailed finishing work" />
+            <div className="floating-checklist">
+              <strong>Job Standard</strong>
+              <span>Clear scope</span>
+              <span>Clean work</span>
+              <span>Finished right</span>
+            </div>
+          </div>
+
+          <div className="story-copy">
+            <p className="kicker">The Redline method</p>
+            <h2>Information is placed where it helps the customer act.</h2>
+            <p>
+              Instead of long blocks of text, this design uses angled sections, compact proof cards,
+              and direct action points so the visitor understands what to do next.
+            </p>
+
+            <div className="process-stack">
+              <article>
+                <span>01</span>
+                <div>
+                  <h3>Describe the project</h3>
+                  <p>Send the issue, room, photos, and urgency.</p>
+                </div>
+              </article>
+
+              <article>
+                <span>02</span>
+                <div>
+                  <h3>Confirm the scope</h3>
+                  <p>Get clear follow-up before the work begins.</p>
+                </div>
+              </article>
+
+              <article>
+                <span>03</span>
+                <div>
+                  <h3>Finish with confidence</h3>
+                  <p>Repairs and installs are handled with clean detail.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
 
-        <form
-          ref={bookingFormRef}
-          className="booking-form"
-          onSubmit={handleBookingSubmit}
-        >
-          <input type="hidden" name="source" value="Handyman website booking form" />
-          <input type="hidden" name="payment_status" value="No payment collected online" />
-
-          <label>
-            Full name
-            <input type="text" name="name" placeholder="Your name" required />
-          </label>
-
-          <label>
-            Phone number
-            <input type="tel" name="phone" placeholder="Best contact number" required />
-          </label>
-
-          <label>
-            Email address
-            <input type="email" name="email" placeholder="Best email address" required />
-          </label>
-
-          <label>
-            Service needed
-            <select name="service" defaultValue="" required>
-              <option value="" disabled>Select a service</option>
-              {services.map((service) => (
-                <option value={service.title} key={service.title}>{service.title}</option>
-              ))}
-              <option value="Other project">Other project</option>
-            </select>
-          </label>
-
-          <label>
-            How soon?
-            <select name="preferred_time" defaultValue="" required>
-              <option value="" disabled>Select a timeframe</option>
-              <option value="As soon as possible">As soon as possible</option>
-              <option value="In a few weeks">In a few weeks</option>
-              <option value="This month">This month</option>
-              <option value="In a few months">In a few months</option>
-            </select>
-          </label>
-
-          <label>
-            Service Area
-            <input
-              type="text"
-              name="service_area"
-              placeholder="What city are you in?"
-              required
-            />
-          </label>
-
-          <label>
-            Project details
-            <textarea
-              name="details"
-              rows="5"
-              placeholder="Tell us what needs to be repaired, installed, assembled, or completed."
-              required
-            />
-          </label>
-
-          <button type="submit" disabled={submitStatus === 'sending'}>
-            {submitStatus === 'sending' ? 'Sending Request...' : 'Send Booking Request'}
-          </button>
-
-          {submitStatus === 'success' && (
-            <p className="form-alert success" role="status">
-              Request sent. The handyman has been notified by email and you should receive a confirmation email shortly.
-            </p>
-          )}
-
-          {submitStatus === 'error' && (
-            <p className="form-alert error" role="alert">
-              Something went wrong. Please call or email directly so your request is not missed.
-            </p>
-          )}
-
-          <p className="form-note">
-            This form does not collect payment. It sends a booking request to johnwolf.connect@gmail.com.
-          </p>
-        </form>
+        <div className="angle-cut bottom" aria-hidden="true"></div>
       </section>
 
-      <footer className="footer">
-        <div className="footer-brand-block">
-          <a className="brand" href="#home" aria-label="Handyman home">
-            <span className="brand-mark">H</span>
-            <span>Handyman Services</span>
-          </a>
-          <p>Reliable home repair and improvement help.</p>
-        </div>
-
-        <div className="footer-actions">
-          <div className="footer-links">
-            <a href="#services">Services</a>
-            <a href="#booking">Book</a>
-            <a href="tel:+14040000000">Call</a>
+      <section className="work-zone" id="work">
+        <div className="work-layout">
+          <div className="work-copy">
+            <p className="kicker">Project-ready layout</p>
+            <h2>Creative structure without confusing the visitor.</h2>
+            <p>
+              The design uses diagonal movement, image weight, red accents, and small focused cards
+              to make the page feel custom while keeping the service message simple.
+            </p>
           </div>
 
-          <div className="social-links" aria-label="Social media links">
-            <a href="https://facebook.com" aria-label="Facebook">
-              <span aria-hidden="true">f</span>
+          <div className="work-gallery">
+            <article className="wide-photo">
+              <img src={wallRepairImage} alt="Wall repair project" />
+              <span>Wall Repair</span>
+            </article>
+            <article>
+              <img src={renovationImage || repairWorkImage} alt="Home improvement project" />
+              <span>Property Updates</span>
+            </article>
+            <article>
+              <img src={plumbingImage} alt="Plumbing repair project" />
+              <span>Plumbing Help</span>
+            </article>
+            <article>
+              <img src={electricalImage} alt="Electrical repair project" />
+              <span>Quick Repairs</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="booking-zone" id="booking">
+        <div className="booking-panel">
+          <div className="booking-copy">
+            <p className="kicker">Start the job</p>
+            <h2>Send the details. Get the next step.</h2>
+            <p>
+              Use this form for repair requests, installs, punch lists, maintenance needs,
+              and general project questions.
+            </p>
+
+            <div className="contact-card">
+              <span>Call</span>
+              <a href="tel:+14040000000">(404) 000-0000</a>
+              <span>Email</span>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </div>
+          </div>
+
+          <form ref={bookingFormRef} className="booking-form" onSubmit={handleBookingSubmit}>
+            <div className="form-row">
+              <label>
+                First name
+                <input type="text" name="first_name" placeholder="First name" required />
+              </label>
+
+              <label>
+                Last name
+                <input type="text" name="last_name" placeholder="Last name" required />
+              </label>
+            </div>
+
+            <div className="form-row">
+              <label>
+                Email
+                <input type="email" name="email" placeholder="Email address" required />
+              </label>
+
+              <label>
+                Phone
+                <input type="tel" name="phone" placeholder="Phone number" required />
+              </label>
+            </div>
+
+            <label>
+              Service needed
+              <select name="service" required defaultValue="">
+                <option value="" disabled>
+                  Select a service
+                </option>
+                <option>Home Repairs</option>
+                <option>Drywall & Walls</option>
+                <option>Plumbing Help</option>
+                <option>Electrical Work</option>
+                <option>Kitchen Updates</option>
+                <option>Punch Lists</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Project details
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Tell us what needs to be fixed, installed, repaired, or reviewed."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" disabled={submitStatus === 'sending'}>
+              {submitStatus === 'sending' ? 'Sending Request...' : 'Send Booking Request'}
+            </button>
+
+            {submitStatus === 'success' && (
+              <p className="form-status success">
+                Your request was sent successfully. We will follow up soon.
+              </p>
+            )}
+
+            {submitStatus === 'error' && (
+              <p className="form-status error">
+                Something went wrong. Please call or try again.
+              </p>
+            )}
+          </form>
+        </div>
+      </section>
+
+      <footer className="site-footer" id="contact">
+        <div className="footer-grid">
+          <div>
+            <a className="logo-lockup footer-logo" href="#home">
+              <span className="logo-icon">R</span>
+              <span>
+                <strong>Redline</strong>
+                <small>Home Services</small>
+              </span>
             </a>
-            <a href="https://nextdoor.com" aria-label="Nextdoor">
-              <span aria-hidden="true">N</span>
-            </a>
-            <a href="https://instagram.com" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="16" rx="5"></rect>
-                <circle cx="12" cy="12" r="3.5"></circle>
-                <circle cx="17" cy="7" r="1"></circle>
-              </svg>
-            </a>
+            <p>
+              A bold one-page service site designed for home repair, handyman,
+              and property maintenance businesses.
+            </p>
+          </div>
+
+          <div>
+            <h3>Quick Links</h3>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#work">Work</a>
+            <a href="#booking">Booking</a>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <a href="tel:+14040000000">(404) 000-0000</a>
+            <a href="mailto:hello@example.com">hello@example.com</a>
+            <span>Atlanta area service preview</span>
           </div>
         </div>
       </footer>
